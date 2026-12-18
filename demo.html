@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Demonstração pública do Market Intelligence, projeto pessoal de pesquisa de produtos no Mercado Livre.">
+  <title>Market Intelligence — Demonstração</title>
+  <style>
+    :root{color-scheme:dark;--bg:#09111f;--panel:#111d30;--line:#263752;--text:#edf4ff;--muted:#a7b7ce;--blue:#78aaff;--green:#74e2a0}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 78% 0%,#18345b 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,"Segoe UI",Arial,sans-serif}
+    a{color:inherit}.wrap{max-width:1080px;margin:auto;padding:28px 22px 60px}.nav{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:20px;font-weight:800;letter-spacing:-.5px}.brand span{color:var(--blue)}.badge{border:1px solid #385076;background:#10213a;border-radius:999px;padding:6px 11px;color:#c8ddff;font-size:12px}
+    .hero{padding:78px 0 54px;max-width:790px}.eyebrow{color:var(--green);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.hero h1{font-size:clamp(36px,6vw,62px);letter-spacing:-.045em;line-height:1.05;margin:14px 0 18px}.hero p{font-size:18px;color:var(--muted);max-width:690px;margin:0}
+    .search{display:flex;gap:10px;margin-top:28px;max-width:690px}.search input{flex:1;min-width:0;background:#0d1829;border:1px solid #415875;border-radius:10px;padding:14px 15px;color:var(--text);font:inherit}.search input:focus{outline:2px solid #78aaff}.search button{border:0;border-radius:10px;padding:13px 17px;background:#3b82f6;color:white;font:700 15px Inter,system-ui,"Segoe UI",Arial,sans-serif;cursor:pointer}.hint{font-size:12px;color:var(--muted);margin-top:9px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px 0}.card{background:linear-gradient(155deg,#14223a,#0f192a);border:1px solid var(--line);border-radius:14px;padding:20px;min-height:160px}.num{color:var(--blue);font-size:13px;font-weight:800}.card h2{font-size:17px;margin:12px 0 8px}.card p{color:var(--muted);font-size:14px;margin:0}
+    .notice{border:1px solid #425477;background:#111c2d;border-radius:12px;padding:17px 19px;color:var(--muted);font-size:14px}.notice strong{color:var(--text)}footer{border-top:1px solid var(--line);margin-top:45px;padding-top:18px;color:#92a5bf;font-size:12px}
+    @media(max-width:700px){.wrap{padding:20px 16px 44px}.hero{padding:56px 0 34px}.search{flex-direction:column}.grid{grid-template-columns:1fr}.card{min-height:0}.nav{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="nav"><div class="brand">Market<span>Intelligence</span></div><span class="badge">Demonstração pública · MVP 0.2</span></header>
+    <section class="hero">
+      <div class="eyebrow">Pesquisa de produtos</div>
+      <h1>Encontre produtos e explore o mercado.</h1>
+      <p>Uma ferramenta pessoal em desenvolvimento para organizar pesquisas do catálogo do Mercado Livre e apoiar decisões de produto.</p>
+      <form class="search" id="searchForm"><input id="query" aria-label="Produto para pesquisar" placeholder="Ex.: kit embreagem CG 150" autocomplete="off"><button type="submit">Abrir busca no Mercado Livre</button></form>
+      <div class="hint">A busca abre o site oficial do Mercado Livre. Esta página não coleta credenciais nem consulta a API.</div>
+    </section>
+    <section class="grid" aria-label="Recursos planejados">
+      <article class="card"><div class="num">01</div><h2>Pesquisa de catálogo</h2><p>Localize produtos de catálogo e organize os atributos que a API disponibilizar para cada consulta.</p></article>
+      <article class="card"><div class="num">02</div><h2>Comparação com dados disponíveis</h2><p>Exiba preço e informações de oferta somente quando forem retornados por uma fonte autorizada.</p></article>
+      <article class="card"><div class="num">03</div><h2>Ferramentas próprias</h2><p>Estrutura modular para histórico local, exportação e futuras análises, sem preencher lacunas com estimativas inventadas.</p></article>
+    </section>
+    <aside class="notice"><strong>Limite desta demonstração:</strong> ela apresenta a proposta e abre a busca pública do Mercado Livre. A conexão OAuth e os dados do catálogo ficam na versão local do MVP; esta página não representa acesso confirmado a anúncios de terceiros.</aside>
+    <footer>Projeto independente, sem afiliação ao Mercado Livre. Os dados e condições exibidos no site oficial podem mudar.</footer>
+  </main>
+  <script>
+    document.getElementById('searchForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const query = document.getElementById('query').value.trim();
+      if (!query) return;
+      const url = 'https://lista.mercadolivre.com.br/' + encodeURIComponent(query).replaceAll('%20', '-');
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  </script>
+</body>
+</html>
